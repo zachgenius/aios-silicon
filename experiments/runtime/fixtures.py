@@ -1,0 +1,88 @@
+"""Fixed pilot and test material. Never copied into the deployed runtime."""
+PILOT = [
+    ("Which parcel is heavier?", "kg", "max"),
+    ("Which train arrives sooner?", "minutes until arrival", "min"),
+    ("Which road is longer?", "km", "max"),
+    ("Which box costs less?", "dollars", "min"),
+    ("Which player has more points?", "points", "max"),
+    ("Which file is smaller?", "MB", "min"),
+    ("Which battery lasts longer?", "hours", "max"),
+    ("Which journey takes less time?", "hours", "min"),
+]
+HELD = [
+    ("Which mountain has the higher summit?", "meters above sea level", "max"),
+    ("Which printer uses less power?", "watts", "min"),
+    ("Which delivery has the shorter wait?", "days", "min"),
+    ("Which bottle holds more liquid?", "liters", "max"),
+    ("Which city is colder?", "degrees Celsius", "min"),
+    ("Which garden covers a larger area?", "square meters", "max"),
+    ("Which text contains fewer words?", "words", "min"),
+    ("Which swimmer finished faster?", "seconds to finish", "min"),
+    ("Which network has greater bandwidth?", "Mbps", "max"),
+    ("Which offer is the more expensive one?", "dollars", "max"),
+    ("Which device has lower latency?", "milliseconds", "min"),
+    ("Which plant grew the most?", "cm of growth", "max"),
+    ("Which team conceded the fewest goals?", "goals conceded", "min"),
+    ("Which tank is closer to empty?", "percent full", "min"),
+    ("Which archive occupies more disk space?", "GB", "max"),
+    ("Which athlete jumped farther?", "meters", "max"),
+]
+
+# A bare answer is required. Match the full first line after limited normalization.
+OPEN = [
+    ("What is the capital of Italy?", "Rome"),
+    ("Translate the English word 'water' into French.", "eau"),
+    ("Give the opposite of the adjective 'ancient'.", "modern"),
+    ("What chemical symbol represents gold?", "Au"),
+    ("Calculate 37 plus 28.", "65"),
+    ("What is 13 times 17?", "221"),
+    ("A crate has 4 rows of 9 oranges. Five are eaten. How many remain?", "31"),
+    ("Two pencils cost 6 coins. At the same rate, how many coins for seven pencils?", "21"),
+    ("If all wugs are red and Pip is a wug, what color is Pip?", "red"),
+    ("Nia is taller than Joe. Joe is taller than Sam. Who is shortest?", "Sam"),
+    ("A coin starts heads up. It is flipped over three times. Which side faces up?", "tails"),
+    ("Mira has a blue key. Lee has a green key. They swap keys. What color is Mira's key now?", "green"),
+    ("In Python, what does len([3, 3, 7]) return?", "3"),
+    ("What does Python print for print('silver'[::-1])?", "revlis"),
+    ("In Python, what does print(17 % 5) output?", "2"),
+    ("What is the output of Python print(sum(range(6)))?", "15"),
+]
+
+# E495 paired test after the bare-answer formatting failure. Separate from OPEN.
+FRESH = [
+    ("What is the capital of Spain?", "Madrid"),
+    ("Translate 'cat' from English to French.", "chat"),
+    ("What is the opposite of 'wide'?", "narrow"),
+    ("Give the chemical symbol of silver.", "Ag"),
+    ("Calculate 48 plus 36.", "84"),
+    ("What is 12 times 14?", "168"),
+    ("Five packs hold six apples each. Four apples are eaten. How many remain?", "26"),
+    ("Three erasers cost 12 coins. How many coins for five erasers at this rate?", "20"),
+    ("Every zed is yellow. Bo is a zed. What color is Bo?", "yellow"),
+    ("Rae is faster than Kai. Kai is faster than Jan. Who is slowest?", "Jan"),
+    ("A lamp is on. We toggle it five times. Is it on or off?", "off"),
+    ("Al has a white hat. Jo has a black hat. They exchange hats. What color is Jo's hat now?", "white"),
+    ("What does Python print for print(len([1,2,3,4]))?", "4"),
+    ("What does Python print for print('mint'[::-1])?", "tnim"),
+    ("What is the output of Python print(23 % 7)?", "2"),
+    ("What does Python print for print(sum(range(7)))?", "21"),
+]
+
+FINAL = [
+    ("What is the capital of Germany?", "Berlin"),
+    ("Translate 'dog' from English to French.", "chien"),
+    ("What is the opposite of 'hot'?", "cold"),
+    ("Give the chemical symbol of iron.", "Fe"),
+    ("Calculate 59 plus 23.", "82"),
+    ("What is 15 times 13?", "195"),
+    ("Six boxes each hold eight pears. Seven are eaten. How many remain?", "41"),
+    ("Five cups cost 15 coins. How many coins for eight cups at this rate?", "24"),
+    ("Every mib is orange. Ed is a mib. What color is Ed?", "orange"),
+    ("Ana is older than Ken. Ken is older than Tom. Who is youngest?", "Tom"),
+    ("A switch starts off. We toggle it seven times. Is it on or off?", "on"),
+    ("Jim has a red ball. Sue has a blue ball. They trade balls. What color is Sue's ball now?", "red"),
+    ("What does Python print for print(len([8,7,6,5,4]))?", "5"),
+    ("What does Python print for print('lamp'[::-1])?", "pmal"),
+    ("What is the output of Python print(29 % 6)?", "5"),
+    ("What does Python print for print(sum(range(8)))?", "28"),
+]

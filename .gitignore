@@ -1,0 +1,52 @@
+.DS_Store
+/build/
+/models/
+/local/
+__pycache__/
+*.pyc
+*.gguf
+*.safetensors
+*.bin
+*.archive
+*.metallib
+*.macho
+*.o
+.env*
+*.pt
+*.f32
+*.fork
+
+# Local credentials, recovery bundles and VM images
+*.pem
+*.key
+*.bundle
+*.img
+*.qcow2
+.venv/
+
+# Locally compiled packages include original model weights
+*.aios/
+# Local captured graphs may contain inlined model constants
+*.graph.json
+
+# Public tree contains product documentation only.
+/results/
+/research/
+/reports/
+/traces/
+/notebooks/
+/private/
+*.ipynb
+*.log
+*.md
+!/README.md
+!/CONTRIBUTING.md
+!/CHANGELOG.md
+!/THIRD_PARTY.md
+!/SECURITY.md
+!/docs/COMPILER.md
+!/docs/LICENSING.md
+!/docs/MACHINE_IMAGE.md
+!/docs/RELEASE.md
+!/experiments/pack/README.md
+!/experiments/tiny/README.md

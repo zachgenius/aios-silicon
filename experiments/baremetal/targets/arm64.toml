@@ -1,0 +1,4 @@
+architecture = "arm64"
+platform = "apple-hv"
+features = ["neon", "fp16"]
+memory_mib = 4096

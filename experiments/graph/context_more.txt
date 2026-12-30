@@ -1,0 +1,39 @@
+elephant|an animal with tusks
+horse|an animal wearing a saddle
+rabbit|an animal eating carrots
+mouse|an animal hunted by cats
+
+car|a family sedan
+bike|a vehicle with pedals
+truck|a vehicle with a cargo bed
+ship|a vessel at sea
+
+hat|worn on a head
+shirt|worn on a torso
+shoe|worn on a foot
+belt|worn around a waist
+
+apple|fruit from an orchard
+banana|fruit with a long yellow peel
+grape|fruit used in wine
+lemon|fruit used in lemonade
+
+chair|one place to sit
+desk|a workstation with drawers
+bed|a mattress and pillows
+table|a surface for dinner
+
+camera|taking pictures
+phone|calling a friend
+radio|listening to broadcasts
+television|watching shows
+
+mountain|a high summit
+beach|a shore with sand
+desert|a region of dunes
+forest|a region of trees
+
+pilot|someone flying jets
+chef|someone cooking professionally
+driver|someone steering a bus
+farmer|someone harvesting crops

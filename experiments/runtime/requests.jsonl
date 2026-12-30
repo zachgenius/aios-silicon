@@ -1,0 +1,7 @@
+{"task":"assign","words":["earth","comet","sky","space"],"clues":["our home world","an icy object with a tail","clouds overhead","the vacuum beyond our atmosphere"],"steps":[["swap",0,1],["exclude",1,"space"],["swap",1,2],["before","earth","space"]]}
+{"task":"run","expression":["sub",["max","v"],["min","v"]],"inputs":[{"v":[8,-2,4]},{"v":[1,1]}]}
+{"task":"learn","examples":[{"x":{"a":[3,2],"b":[5,6]},"y":27},{"x":{"a":[7,0,1],"b":[3,11,5]},"y":26}],"inputs":[{"a":[2,6],"b":[5,8]}]}
+{"task":"compare","question":"Which mountain has the higher summit?","unit":"meters above sea level","items":{"east":1100,"west":1200}}
+{"task":"compare","question":"Which mountain has the higher summit?","unit":"meters above sea level","items":{"east":1400,"west":1200}}
+{"task":"generate","prompt":"The capital of Italy is","tokens":12}
+{"task":"generate","mode":"short","prompt":"What is the capital of Germany?","tokens":12}

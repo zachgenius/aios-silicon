@@ -1,0 +1,39 @@
+architecture = "x86_64"
+platform = "linux"
+features = ["sse2"]
+memory_mib = 4096
+
+# Synthetic test fixtures only. Width is the logical workgroup size.
+[[gpu]]
+id = "nvidia-test"
+vendor = "nvidia"
+isa = "sm_86"
+access = "simulation"
+width = 32
+memory = "dedicated"
+capacity_mib = 8192
+
+[[gpu]]
+id = "amd-test"
+vendor = "amd"
+isa = "gfx90a"
+access = "simulation"
+width = 64
+memory = "dedicated"
+capacity_mib = 8192
+
+[[gpu]]
+id = "intel-test"
+vendor = "intel"
+isa = "spirv"
+access = "simulation"
+width = 16
+memory = "unified"
+
+[[gpu]]
+id = "software"
+vendor = "mesa"
+isa = "spirv"
+access = "vulkan-cpu"
+width = 8
+memory = "unified"

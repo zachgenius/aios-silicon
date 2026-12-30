@@ -1,0 +1,6 @@
+Where did you go today
+A small bird can fly
+How many days are there
+Water freezes at zero degrees
+She opened the old door
+Write a function that returns

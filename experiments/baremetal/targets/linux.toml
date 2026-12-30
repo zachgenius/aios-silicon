@@ -1,0 +1,4 @@
+architecture = "x86_64"
+platform = "linux"
+features = ["sse2"]
+memory_mib = 3072

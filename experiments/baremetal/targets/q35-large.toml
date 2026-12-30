@@ -1,0 +1,4 @@
+architecture = "x86_64"
+platform = "uefi"
+features = ["sse2", "avx", "avx2", "fma", "f16c"]
+memory_mib = 6144

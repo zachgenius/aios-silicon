@@ -1,0 +1,435 @@
+#!/usr/bin/env python3
+"""Compile trusted local checkpoints and run native AIOS packages."""
+import argparse
+import json
+import os
+from pathlib import Path
+import platform
+import shutil
+import subprocess
+import sys
+import tempfile
+
+sys.dont_write_bytecode = True
+ROOT = Path(__file__).resolve().parent
+EXP = ROOT / "experiments"
+BM = EXP / "baremetal"
+sys.path[:0] = [str(EXP / name) for name in ("freestanding", "baremetal", "graph")]
+from build import arena_layout, check, digest, link
+from compare import request_abi
+from hardware import attention_kernel, attention_peak, load, select, projection_schedule
+
+NONE = 0xffffffff
+PORTABLE = ("guest.json", "program.inc", "layout.h", "data.bin", "tokenizer.json")
+FILES = {
+    "portable": PORTABLE,
+    "apple-hv": (*PORTABLE, "launch", "guest.bin"),
+    "linux": (*PORTABLE, "native/host"),
+    "uefi": (*PORTABLE, "vm/disk.img", "vm/host", "request.bin"),
+    "session": (*PORTABLE, "vm/disk.img", "vm/host", "vm/engine.o"),
+    "graph": ("manifest.json", "data.bin", "run"),
+}
+
+
+def verify(pkg):
+    pkg = pkg.resolve()
+    if pkg.is_file():
+        from machine_image import inspect
+        return inspect(pkg)
+    index = json.loads((pkg / "aios.json").read_text())
+    kind = index["kind"]
+    check(index["version"] == 1 and kind in FILES, "unknown package")
+    check(set(index["files"]) == set(FILES[kind]), "incomplete package")
+    for name in FILES[kind]:
+        path = pkg / name
+        check(path.resolve() == path and path.is_file() and digest(path) == index["files"][name],
+              "missing or changed " + name)
+    return index
+
+
+def request(args, pkg, meta):
+    tok = None
+    if args.ids is not None:
+        check(args.prompt is None, "choose prompt or IDs")
+        ids = [int(v) for v in args.ids.split(",")]
+    else:
+        check(args.prompt is not None, "provide prompt or --ids")
+        from tokenizers import Tokenizer
+        tok = Tokenizer.from_file(str(pkg / "tokenizer.json"))
+        ids = tok.encode(args.prompt, add_special_tokens=False).ids
+    check(ids and 1 <= args.tokens <= 64 and len(ids)+args.tokens-1 <= meta["capacity"] <= 8192,
+          "generation length")
+    check(all(0 <= i < meta["vocab"] for i in ids), "token ID")
+    check(args.eos == NONE or 0 <= args.eos < meta["vocab"], "EOS")
+    abi = request_abi(meta)
+    return tok, abi.pack(len(ids), args.tokens, args.eos, 0, 0, *ids, *([0]*(abi.size//4-5-len(ids))))
+
+
+def profile_path(name):
+    aliases = {"m3-max": "arm64", "linux": "linux", "linux-zmm": "linux-zmm",
+               "q35": "q35", "q35-wide": "q35-wide", "q35-zmm": "q35-zmm", "q35-large": "q35-large",
+               "q35-large-zmm": "q35-large-zmm", "q35-8g-zmm": "q35-8g-zmm",
+               "linux-8g-zmm": "linux-8g-zmm"}
+    return BM/"targets"/(aliases[name]+".toml") if name in aliases else Path(name).resolve()
+
+
+def feedback_heads(profile):
+    return (profile or {}).get("kernels",{}).get("feedback")=="heads"
+
+
+def kv_tile(profile):
+    policy=(profile or {}).get("kernels",{}).get("kv_tile",0)
+    if policy=="auto" and profile.get("microarchitecture")!="zen5":
+        return 0
+    return policy
+
+
+def memory_plan(args):
+    from contextlib import redirect_stdout
+    from compile_guest import compile_guest
+    # Use the real typed lowering and linker geometry. No data.bin or cross
+    # toolchain is required to inspect another machine's profile.
+    profile=load(profile_path(args.target)) if args.target!="portable" else None
+    check(args.projection!="auto" or args.prefill_tile==32,"automatic projections require static tile 32")
+    args.projection=projection_schedule(profile,args.projection)
+    with redirect_stdout(sys.stderr):
+        plan = compile_guest(args.source, None, frozen=args.graph, portable=True,
+                             parallel=args.parallel, cache_views=args.parallel,
+                             final_only=args.parallel, tile=args.prefill_tile, attention=args.attention,
+                             projection=args.projection, feedback_heads=feedback_heads(profile),
+                             kv_tile=kv_tile(profile))
+    if args.target != "portable":
+        check(not args.parallel or profile["architecture"]=="x86_64", "parallel rows require x86")
+        size = plan["arena_bytes"]
+        if profile["platform"] == "apple-hv":
+            check(size<=0xc0000000,"guest address space")
+            # Match the ARM linker's conservative arena bound as well.
+            size = max(size, size-plan["alignment_bytes"]+32768)
+        isa=select(profile,size)
+        check(args.projection=="standard" or isa=="avx512f","register projections require AVX-512F")
+        check(args.attention!="shared" or isa=="avx512f","shared attention requires AVX-512F")
+        attention_kernel(profile,args.attention,args.projection)
+        if args.attention=="shared":
+            plan["attention_peak"]=attention_peak(profile,args.attention)
+            plan["prefill"]=profile.get("kernels",{}).get("prefill","standard")
+            plan["attention_rows"]=profile.get("kernels",{}).get("attention_rows",1)
+        plan.update(isa=isa, effective_prefill_tile=(min(8,args.prefill_tile) if isa!="avx512f" else args.prefill_tile),
+                    platform=profile["platform"],
+                    memory_mib=profile["memory_mib"], checked_bytes=size)
+    print(json.dumps(plan, sort_keys=True, indent=2))
+
+
+def target(args):
+    if args.target == "portable":
+        check(not args.bootable, "choose a UEFI target for --bootable")
+        return "portable", None, None
+    path = profile_path(args.target)
+    profile = load(path)
+    kind = profile["platform"]
+    check(args.bootable == (kind == "uefi"), "UEFI requires --bootable and a VM request")
+    if kind == "apple-hv":
+        check(sys.platform == "darwin" and platform.machine() == "arm64", "requires Apple silicon")
+    else:
+        check(sys.platform == "linux" and platform.machine() == "x86_64",
+              "link on x86-64 Linux, use --target portable for transfer")
+    return kind, path, profile
+
+
+def decoder(args, out, kind, path, profile):
+    if (args.source/"aios.json").is_file():
+        check(verify(args.source)["kind"] == "portable" and kind != "portable",
+              "link requires a portable package and a native target")
+        check(args.attention=="standard", "attention is fixed at capture")
+        check(not args.parallel, "parallelism is fixed at capture")
+        check(args.capacity is None, "capacity is fixed at capture")
+        out.mkdir()
+        for name in PORTABLE:
+            shutil.copyfile(args.source/name, out/name)
+    else:
+        check(args.source.is_dir(), "decoder requires a checkpoint directory or portable package")
+        from compile_guest import compile_guest
+        graph = args.graph
+        if args.definition:
+            from decoder_graph import freeze
+            graph = out.parent/"capture.graph.json"
+            freeze(args.source, graph, args.capacity if args.capacity is not None else 512, args.definition)
+        compile_guest(args.source, out, args.capacity, portable=True, frozen=graph,
+                      parallel=args.parallel, cache_views=args.parallel, final_only=args.parallel,
+                      tile=args.prefill_tile, attention=args.attention, projection=args.projection, feedback_heads=feedback_heads(profile),
+                      kv_tile=kv_tile(profile))
+    meta = json.loads((out/"guest.json").read_text())
+    values = meta["link_args"]
+    check(meta["version"] == 2 and len(values) == 5 and all(type(v) is int and v >= 0 for v in values)
+          and values[-1] == 4*meta["vocab"] and 2 <= meta["capacity"] <= 8192, "decoder layout")
+    program = (out/"program.inc").read_text()
+    check(("#ifndef AIOS_LONG_REQUEST" in program) == (512 < meta["capacity"] <= 2048)
+          and ("#ifndef AIOS_XL_REQUEST" in program) == (meta["capacity"] > 2048),
+          "inconsistent request ABI")
+    fields = arena_layout(out/"data.bin", *values, wide=kind!="apple-hv")
+    layout = "".join(f"constexpr size_t {k}={v};\n" for k, v in fields.items())
+    check(layout == (out/"layout.h").read_text(), "layout mismatch")
+    if kind == "portable":
+        return "unlinked"
+    isa = select(profile, fields["dataBytes"])
+    check(meta.get("projection","standard")=="standard" or isa=="avx512f","register projections require AVX-512F")
+    check(meta.get("attention")!="shared" or isa=="avx512f","shared attention requires AVX-512F")
+    check(meta.get("feedback_heads",False)==feedback_heads(profile),"feedback schedule fixed at capture")
+    check(meta.get("kv_policy",meta.get("kv_tile",0))==kv_tile(profile),"KV tile fixed at capture")
+    kernel = attention_kernel(profile,meta.get("attention"),meta.get("projection"))
+    if kind == "apple-hv":
+        check(not meta.get("parallel_rows"), "parallel rows require x86-64")
+        link(out, out/"data.bin", *values, profile=path)
+        (out/"linked").unlink()
+        meta.update(version=1, files={n: digest(out/n) for n in ("launch","guest.bin","data.bin","tokenizer.json")})
+        (out/"guest.json").write_text(json.dumps(meta, sort_keys=True, indent=2)+"\n")
+    elif kind == "linux":
+        subprocess.run([BM/"native.sh", out, out/"native", isa, kernel], check=True)
+    else:
+        if args.interactive:
+            check(meta.get("parallel_rows"), "capture the decoder with --parallel")
+            check(profile["memory_mib"] in (3072,6144,8192), "interactive q35 VM requires 3072, 6144 or 8192 MiB")
+            if args.guest_text:
+                from text_tables import attach
+                attach(out,meta)
+            if args.search_plan:
+                from search_plan import emit
+                emit(args.search_plan,out,meta)
+            subprocess.run([BM/"image.sh", out, "--serial", out/"vm", path], check=True,
+                           env=dict(os.environ, QEMU_TEST="1", AIOS_PRIVATE_MAP="1", AIOS_DIRECT="1", AIOS_MACHINE=str(int(args.machine))))
+            return isa
+        check(fields["weightBytes"] < (1 << 32), "FAT file limit exceeded, use --interactive")
+        _, payload = request(args, out, meta)
+        (out/"request.bin").write_bytes(payload)
+        subprocess.run([BM/"image.sh", out, out/"request.bin", out/"vm", path],
+                       check=True, env=dict(os.environ, QEMU_TEST="1", AIOS_DIRECT="0", AIOS_PRIVATE_MAP=str(int(args.private_map))))
+    return isa
+
+
+def arrays(path):
+    import numpy as np
+    with np.load(path, allow_pickle=False) as archive:
+        check(len(set(archive.files)) == len(archive.files), "duplicate array")
+        return dict(archive)
+
+
+def compile_model(args):
+    check(not args.guest_text or (args.machine and not args.sample),
+          "--guest-text requires --machine on q35")
+    check(not args.search_plan or args.machine,"--search-plan requires --machine")
+    if args.machine:
+        args.bootable = args.interactive = True
+    os.environ["HF_HUB_OFFLINE"] = "1"
+    check(not (args.graph or args.definition) or (not args.sample and not (args.source/"aios.json").exists()),
+          "--graph or --definition requires a decoder checkpoint")
+    check(not args.private_map or args.bootable, "--private-map requires --bootable")
+    check(not args.interactive or args.bootable, "--interactive requires --bootable")
+    check(args.prefill_tile==1 or args.parallel,"multi-position prefill requires --parallel at capture")
+    check(args.projection=="standard" or (args.prefill_tile==32 and (args.graph or args.definition)),
+          "register projections require static tile 32 at capture")
+    check(args.attention=="standard" or (args.prefill_tile==32 and (args.graph or args.definition)),
+          "attention requires static full-cache tile 32")
+    kind, path, profile = target(args)
+    args.projection=projection_schedule(profile,args.projection)
+    check(not args.parallel or (kind != "apple-hv" and not args.sample), "parallel rows require x86 or portable")
+    check(args.source.exists(), "missing source")
+    check((args.bootable and not args.interactive) or (args.prompt is None and args.ids is None and args.tokens == 8 and args.eos == NONE),
+          "only boot images embed a request")
+    dest = args.output.absolute()
+    check(not os.path.lexists(dest), "output already exists")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
+        out = Path(tmp).resolve()/"pkg"
+        if args.sample:
+            check(kind == "apple-hv" and args.capacity is None, "fixed graphs require the Mac target without capacity")
+            from compiler import export
+            export(args.source, arrays(args.sample), args.task, out)
+            (out/"sample.bin").unlink()
+            select(profile, json.loads((out/"manifest.json").read_text())["arena_bytes"])
+            kind, isa = "graph", "arm64+metal"
+        else:
+            check(args.task == "auto", "use --sample for fixed forward tasks")
+            isa = decoder(args, out, kind, path, profile)
+            if args.machine:
+                from machine_image import publish
+                publish(out,dest,isa,profile)
+                print("Built machine",isa,dest)
+                return
+            if args.interactive:
+                kind = "session"
+        index = dict(version=1, kind=kind, isa=isa, profile=profile,
+                     files={name: digest(out/name) for name in FILES[kind]})
+        if kind == "uefi":
+            index["private_map"] = args.private_map
+        (out/"aios.json").write_text(json.dumps(index, sort_keys=True, indent=2)+"\n")
+        check(not os.path.lexists(dest), "output already exists")
+        out.rename(dest)
+    print("Built", kind, isa, dest)
+
+
+def run_graph(args, pkg):
+    check(args.inputs and args.output and args.ids is None and args.prompt is None
+          and args.tokens == 8 and args.eos == NONE, "fixed graphs require --inputs and -o")
+    import numpy as np
+    schema = json.loads((pkg/"manifest.json").read_text())
+    values = arrays(args.inputs)
+    check(values.keys() == {x["name"] for x in schema["inputs"]}, "input names")
+    data = bytearray()
+    for x in schema["inputs"]:
+        v = values[x["name"]]
+        check(list(v.shape) == x["shape"] and str(v.dtype) == x["dtype"] and v.nbytes == x["bytes"],
+              "input shape or dtype")
+        data.extend(v.tobytes())
+    raw = subprocess.check_output([pkg/"run", args.backend or "cpu"], input=data, timeout=300)
+    pos, results = 0, {}
+    for x in schema["outputs"]:
+        name = x["name"]
+        check(name not in results and name not in ("file", "allow_pickle") and "/" not in name
+              and "\\" not in name, "unsupported NPZ output name")
+        end = pos+x["bytes"]
+        results[name] = np.frombuffer(raw[pos:end], dtype=x["dtype"]).reshape(x["shape"])
+        pos = end
+    check(pos == len(raw), "output length")
+    with args.output.open("xb") as f:
+        np.savez(f, **results)
+
+
+def run(args):
+    pkg = args.package.resolve()
+    index = verify(pkg)
+    kind = index["kind"]
+    if kind == "graph":
+        return run_graph(args, pkg)
+    check(kind in ("apple-hv","linux"), "link portable packages first, boot UEFI packages in QEMU")
+    check(not (args.inputs or args.output or args.backend), "use prompt or --ids for decoder")
+    meta = json.loads((pkg/"guest.json").read_text())
+    tok, payload = request(args, pkg, meta)
+    cmd = [pkg/"launch", pkg/"guest.bin"] if kind == "apple-hv" else [pkg/"native/host"]
+    raw = subprocess.check_output([*cmd, pkg/"data.bin"], input=payload, timeout=300)
+    abi = request_abi(meta)
+    check(len(raw) == abi.size+4*meta["vocab"], "response size")
+    h = abi.unpack_from(raw)
+    check(h[4] == 0 and 1 <= h[3] <= args.tokens, "response header")
+    ids = list(h[-64:][:h[3]])
+    check(all(i < meta["vocab"] for i in ids) and args.eos not in ids[:-1]
+          and (len(ids) == args.tokens or ids[-1] == args.eos), "response tokens")
+    print(tok.decode(ids, skip_special_tokens=False) if tok else json.dumps(ids))
+
+
+def generation(p):
+    p.add_argument("--ids", help="comma-separated decimal token IDs instead of text")
+    p.add_argument("--tokens", type=int, default=8)
+    p.add_argument("--eos", type=int, default=NONE)
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--version", action="version", version="AIOS Silicon 0.13.0")
+    commands = cli.add_subparsers(dest="action", required=True)
+    p = commands.add_parser("ingest", help="bind GGUF tensors or ONNX initializers to a trusted decoder definition")
+    p.add_argument("source",type=Path)
+    p.add_argument("--config",type=Path,required=True)
+    p.add_argument("--definition",type=Path,required=True)
+    p.add_argument("--bindings",type=Path,help="JSON mapping source names to target names or transforms")
+    tok=p.add_mutually_exclusive_group(required=True)
+    tok.add_argument("--tokenizer",type=Path)
+    tok.add_argument("--raw-ids",action="store_true")
+    p.add_argument("--capacity",type=int,default=512)
+    p.add_argument("-o","--output",type=Path,required=True)
+    p = commands.add_parser("capture", help="save a reusable typed decoder graph from a trusted checkpoint")
+    p.add_argument("source", type=Path)
+    p.add_argument("-o", "--output", type=Path, required=True)
+    p.add_argument("--capacity", type=int, default=512)
+    p.add_argument("--definition", type=Path, help="read trusted model source statically with NumPy only")
+    p = commands.add_parser("plan", help="check decoder memory before writing weights or linking")
+    p.add_argument("source", type=Path)
+    p.add_argument("--graph", type=Path, required=True)
+    p.add_argument("--target", default="portable", help="hardware profile or target alias, including cross-host")
+    p.add_argument("--parallel", action="store_true")
+    p.add_argument("--projection",choices=("standard","register","auto"),default="standard",
+                   help="auto selects a projection schedule for the target at static tile 32")
+    p.add_argument("--attention", choices=("standard","prefix","keys","blocked","fused","shared"), default="standard",
+                   help="blocked uses live keys, fused normalizes in place, shared reuses live KV across queries on AVX-512F")
+    p.add_argument("--prefill-tile", type=int, choices=(1,4,8,32), default=1)
+    p = commands.add_parser("compile", help="capture a checkpoint or link a portable package")
+    p.add_argument("source", type=Path)
+    p.add_argument("-o", "--output", type=Path, required=True)
+    p.add_argument("--target", default="portable", help="portable, m3-max, linux, linux-zmm, q35, q35-wide, q35-zmm, q35-large, q35-large-zmm, linux-8g-zmm, q35-8g-zmm or profile.toml")
+    frontend = p.add_mutually_exclusive_group()
+    frontend.add_argument("--graph", type=Path, help="lower a captured graph with its original checkpoint")
+    frontend.add_argument("--definition", type=Path, help="read trusted model source statically with NumPy only")
+    p.add_argument("--capacity", type=int)
+    p.add_argument("--bootable", action="store_true", help="QEMU only, embeds a request")
+    p.add_argument("--private-map", action="store_true", help="use guest-owned page tables and GDT in QEMU")
+    p.add_argument("--parallel", action="store_true", help="emit a parallel x86 decoder during checkpoint capture")
+    p.add_argument("--projection",choices=("standard","register","auto"),default="standard",
+                   help="auto selects a projection schedule for the target at static tile 32")
+    p.add_argument("--attention", choices=("standard","prefix","keys","blocked","fused","shared"), default="standard",
+                   help="blocked uses live keys, fused normalizes in place, shared reuses live KV across queries on AVX-512F")
+    p.add_argument("--prefill-tile", type=int, choices=(1,4,8,32), default=1, help="share a matrix traversal across prompt positions")
+    p.add_argument("--search-plan",type=Path,help="compile a bounded weighted-sum search into a machine")
+    p.add_argument("--guest-text",action="store_true",help="compile supported byte-level BPE into the q35 guest")
+    p.add_argument("--machine",action="store_true",help="one interactive q35 disk including weights and tokenizer")
+    p.add_argument("--interactive", action="store_true", help="bootable private VM with a read-only weight drive")
+    p.add_argument("--prompt")
+    p.add_argument("--sample", type=Path, help="named NPZ inputs for fixed-shape Mac graphs")
+    p.add_argument("--task", choices=("auto","base","causal-lm","image-classification","classification"), default="auto")
+    generation(p)
+    p = commands.add_parser("run", help="execute a native decoder or fixed graph")
+    p.add_argument("package", type=Path)
+    p.add_argument("prompt", nargs="?")
+    p.add_argument("--backend", choices=("cpu","gpu"))
+    p.add_argument("--inputs", type=Path)
+    p.add_argument("-o", "--output", type=Path)
+    generation(p)
+    p = commands.add_parser("session", help="read up to 32 independent prompts, one per line, inside a q35 VM")
+    p.add_argument("package", type=Path)
+    p.add_argument("--cores", type=int, choices=(1,2,4), default=1)
+    p.add_argument("--accel", choices=("tcg","kvm"), default="tcg")
+    p.add_argument("--goal",type=int,help="run the compiled verifier on each guest text prompt")
+    p.add_argument("--raw-ids", action="store_true", help="one JSON token array per input and output")
+    p.add_argument("--tokens", type=int, default=8)
+    p.add_argument("--eos", type=int, default=NONE)
+    p = commands.add_parser("inspect", help="verify local package hashes and print metadata")
+    p.add_argument("package", type=Path)
+    p = commands.add_parser("preflight", help="check a completed q35 probe and optional portable package")
+    p.add_argument("uart", type=Path)
+    p.add_argument("--package", type=Path)
+    args = cli.parse_args()
+    if args.action == "preflight":
+        from preflight import report
+        size = 0
+        if args.package:
+            check(verify(args.package)["kind"] == "portable", "expected a portable decoder")
+            meta = json.loads((args.package/"guest.json").read_text())
+            size = arena_layout(args.package/"data.bin", *meta["link_args"], wide=True)["dataBytes"]
+        print(json.dumps(report(args.uart, size), indent=2))
+    elif args.action == "ingest":
+        from ingest import ingest
+        ingest(args)
+    elif args.action == "capture":
+        os.environ["HF_HUB_OFFLINE"] = "1"
+        from decoder_graph import freeze
+        freeze(args.source, args.output, args.capacity, args.definition)
+    elif args.action == "plan":
+        memory_plan(args)
+    elif args.action == "compile":
+        compile_model(args)
+    elif args.action == "session":
+        from session_vm import interact
+        pkg = args.package.resolve()
+        index = verify(pkg)
+        check(args.goal is None or (not args.raw_ids and "guest_text" in index and "search" in index
+              and 0<=args.goal<=NONE),"--goal requires a guest text machine with a search plan")
+        check(index["kind"] in ("session","machine"), "compile with --machine or --bootable --interactive")
+        interact(pkg, index, args)
+    elif args.action == "run":
+        run(args)
+    else:
+        print(json.dumps(verify(args.package.resolve()), indent=2))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (ValueError, OSError, KeyError, TypeError, ImportError, subprocess.SubprocessError) as e:
+        sys.exit(f"aios: {e}")

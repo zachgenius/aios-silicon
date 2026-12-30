@@ -1,0 +1,110 @@
+AIOS Network Copyleft License with Runtime Exception, Version 1.0
+SPDX-License-Identifier: LicenseRef-ANCL-1.0
+
+Copyright 2026 AIOS Silicon contributors
+
+The rights holders release the original AIOS Silicon material in this
+distribution under this License (ANCL-1.0). Third-party material remains
+subject to its own terms. This is a custom source-available license.
+Commercial use by eligible users is permitted. Section 3 limits all grants.
+
+## 1. Application and definitions
+
+This License applies only to material that a rights holder expressly releases under this version. A **Contributor** is a rights holder who releases material under this License. **You** means the individual or legal entity exercising rights under it. A user or recipient is **eligible** for a particular use if Section 3 does not exclude that person or use.
+
+**Covered Material** includes the released code, documentation, tests, configurations and research records, plus modifications and works based on them to the extent the Contributor's permission is required. **Covered Software** is the software portion of Covered Material. A **Modified Version** includes changes to Covered Software and combinations that form a single program with it, subject to Section 6.
+
+Independent works remain separate when placed on the same medium or when they communicate through an ordinary interface between separate programs. A process boundary alone does not make an adaptation independent.
+
+**Distribute** means to provide a copy to someone outside Your legal entity, or to another person if You act as an individual. Communication with a service without obtaining a copy is addressed separately in Section 5. Employees acting within the scope of their work for the same legal entity count as part of that entity. This rule does not combine distinct corporate affiliates.
+
+**Corresponding Source** means the preferred form for modifying the covered portions of the exact version supplied or operated. It includes changes, custom kernels, interface definitions, build and installation scripts, compiler options, configuration and instructions reasonably needed to build, install, run and modify those portions. Identify any required external tools and their versions. Generally available unmodified tools and system libraries may be omitted. Section 6 governs model-specific inputs and generated code.
+
+## 2. Permissions and patents
+
+Subject to all conditions of this License, including Section 3, each Contributor grants You a worldwide, royalty-free, nonexclusive copyright license to use, reproduce, modify, display, perform and distribute its Covered Material. The grant lasts for the term of the Contributor’s rights and is irrevocable except as provided here. You may charge for copies, hardware, support and services. Each eligible recipient receives the same rights directly from the Contributors.
+
+Each Contributor also grants You a worldwide, royalty-free, nonexclusive patent license to make, have made, use, offer for sale, sell and import Covered Software under claims it can license that are necessarily infringed by its contribution alone or by its combination with the Covered Software to which it was contributed at the time of contribution. This grant does not cover claims infringed solely because of later changes or other combinations.
+
+If You initiate patent litigation, including a counterclaim or cross-claim, alleging that Covered Software or an incorporated contribution infringes a patent, Your patent grants under this License for that software terminate on filing. Section 8 does not restore those patent grants.
+
+No trademark or endorsement rights are granted. You may accurately identify the origin of the software. This License does not limit rights You have independently under applicable law.
+
+## 3. Anthropic exclusion and independent AI tool use
+
+**3.1 Scope.** This section limits every permission in this License, including the patent grant and runtime exception. It prevails over conflicting provisions. Preserve this section in every distribution of Covered Material, including embedded copies.
+
+**Excluded Parties** are Anthropic, PBC, its successors and assigns, and entities controlling, controlled by or under common control with any of them. Control means the direct or indirect power to direct management or policies, or ownership of more than half the voting rights. A person or organization acting on behalf of or at the direction of an Excluded Party is excluded to that extent.
+
+**3.2 Reserved uses.** Except for the specific processing permitted by Section 3.3, no permission is granted to an Excluded Party or for work performed on its behalf. This includes collection, indexing, text and data mining, model training, distillation, evaluation, product development and deployment, whether performed directly or through Claude, Claude Code, crawlers, contractors or other systems. Contributors expressly reserve text and data mining rights against Excluded Parties to the extent permitted by law.
+
+You may not grant an Excluded Party rights in Covered Material, knowingly provide it with Covered Material for its own use, or arrange a service to do on its behalf what this section excludes. General public availability alone does not violate this condition. You need not offer source to an Excluded Party.
+
+**3.3 Independent use.** If You are eligible and acting for Your own purposes, You may submit Covered Material to an AI service of Your choice, including Claude or Claude Code. This permission also covers Your own commercial projects. A submission solely for the processing below, the necessary temporary copies and the return of the result to You do not constitute Distribution under Section 4 or trigger a source offer under Section 5. This exception does not excuse operating a modified AIOS service for others.
+
+A session is the continuous interaction needed to complete Your request and related follow-ups. It ends when You close the interaction or the service finishes processing the last request and the interaction becomes inactive. Keeping a conversation in an account history does not extend the session.
+
+For that submission alone, Contributors permit the provider, even if excluded, to perform only the following acts on Your behalf.
+
+1. Process the material to answer Your requests during the active session.
+2. Cache the material temporarily when needed for that session, without sharing the cache with other users or sessions.
+3. Record the minimum material required by applicable law for security or abuse logging, solely for that purpose and only for the legally required period.
+
+The provider must delete each processing or cache copy as soon as it is no longer needed and no later than the end of the session. Any legally required log copy must be deleted when the required period ends. These limits include covered portions of prompts, files, responses and tokenized copies.
+
+**3.4 No provider reuse.** Submission gives the provider no permission to keep a history beyond Section 3.3, build datasets, train or fine-tune models, evaluate or benchmark its systems, distill models, improve products or otherwise exploit the submitted material for its own purposes. Service terms and account settings cannot expand the rights granted here. You may not knowingly authorize such reuse. This section does not withdraw rights an eligible provider separately obtains in an independent copy. Section 3.2 continues to apply to Excluded Parties.
+
+**3.5 Good-faith users.** You do not breach this License solely because the provider exceeds Section 3.3 without Your knowledge if You reasonably relied in good faith on its applicable terms, disclosures and settings. You need not audit its internal systems. This protection does not apply if You knowingly enable prohibited reuse or disregard a clear disclosure that the service will process the material beyond these limits.
+
+Once You learn of excess processing or receive credible notice identifying it, stop further submissions through the affected service or configuration until You have a reasonable basis to conclude the issue is resolved. Notice alone does not invalidate earlier good-faith submissions. This protection applies to the user alone and does not excuse the provider or authorize work on behalf of an Excluded Party.
+
+## 4. Sharing copies and modifications
+
+When You Distribute Covered Material, include this complete License, preserve applicable copyright, attribution, patent and warranty notices, and prominently identify the files You changed and the dates of change. A change log accompanying the distribution may identify those files and dates. License the covered work as a whole, including Your changes to it, to eligible recipients under this same version. You may not impose additional terms or technical barriers that prevent recipients from exercising these rights in the covered portions. The Anthropic exclusion and the runtime exception are integral to this License and must both be preserved.
+
+When You Distribute binaries, firmware, disk images or other forms that are not the preferred form for modification, supply Corresponding Source to recipients either with the copy or through a conspicuous, working download offer at no additional charge. For a download offer, maintain access for at least three years after Your last distribution of that version and throughout any longer support period for it. An upstream link suffices only while it supplies the complete matching source. You remain responsible for availability.
+
+A **consumer device** is a tangible product ordinarily used for personal, family or household purposes. If You distribute a consumer device containing Covered Software and You or another party retain the ability to install updated versions, provide the recipient with the information and practical means to install and run a modified version of the covered portions on that device. An owner-controlled installation mode may satisfy this requirement without disclosing production signing keys. You need not support a modified installation.
+
+## 5. Modified software offered over a network
+
+If You operate a Modified Version for remote interaction over a network, offer its Corresponding Source under this License to every eligible external user who interacts with it, at no additional charge. External users are people outside Your legal entity or, if You act as an individual, anyone other than You. This applies to paid and free services. It includes user requests routed through a gateway, queue, proxy or separate frontend to invoke the modified compiler, inference engine or runtime.
+
+Make the offer visible to ordinary users at the point of interaction. A web interface may use a visible source link. An API may use a documented response header or accessible version endpoint identified in the API documentation. Provide the applicable license, version identifier and a working source download. For multiple live versions, identify which source corresponds to each response. If You control an intermediary, preserve the offer through it. If another operator controls it, arrange for the offer to reach the interacting users.
+
+Supply covered changes under this same version of the License with the notices and change history required by Section 4. Do not impose additional restrictions on the covered source. Maintain access during operation and for twelve months after that version last serves a user. Reasonable authentication may limit access to eligible users served by that version, including former users during this period. Do not require a new purchase, continuing subscription or confidentiality agreement for the covered source. When Sections 4 and 5 both apply, comply with both.
+
+Internal use within one legal entity, operating an unchanged version alone, or providing previously produced results without remote interaction with a Modified Version does not trigger this section. Distributing a copy still triggers Section 4. Section 3 always applies.
+
+## 6. Runtime exception for model deployment
+
+**Runtime Components** are the portions of Covered Software used in a deployed model program to load, initialize, schedule or execute inference. They include embedded operators, device kernels, dispatch routines, memory and cache management, model execution templates, and boot or device code used by the deployed program. They exclude the compiler, graph capture and optimization tools, general code generators, and tools for building or modifying the engine itself.
+
+**Independent Components** are materials that do not copy or adapt Covered Material. Examples include independently developed applications, model definitions, weights, tokenizers, prompts and data. Independently supplied model information remains independent when converted into tables, packed tensors, offsets or model-specific instruction sequences. Any covered implementation copied into generated code remains covered.
+
+You may combine Runtime Components with Independent Components in a model deployment and distribute or operate that combination under terms of Your choice for the Independent Components. Static linking, inlining, embedding in firmware, inclusion in a single executable, or packaging on one boot disk does not by itself extend this License to those Independent Components.
+
+This exception has four conditions.
+
+1. Keep the Runtime Components and their modifications under this License. Fulfill Sections 3–5 for the covered portions. A product license must preserve recipients' rights in those portions.
+2. For a distributed deployment, identify the covered portions, include the License and notices, and supply or offer their Corresponding Source. For a remotely operated modified runtime, provide the source offer in Section 5. Generating an independent model schedule or changing weights alone is not a runtime modification.
+3. When providing Corresponding Source, include enough interfaces, build instructions and a usable example or substitute input to rebuild and exercise the covered portions independently if the original model inputs are withheld. Exact model outputs or identical binaries are unnecessary when using substitute inputs. Supply any covered generator templates needed for the covered implementation. Preserve the installation rights in Section 4 where applicable.
+4. Do not use this exception to withhold changes to a covered kernel, backend, loader, compiler, execution engine or other Covered Software by placing them in a generated file, plugin, wrapper or separate process. A compiler distributed with a model remains subject to the ordinary rules for the compiler.
+
+Independent Components may remain proprietary. You need not disclose private model weights, training data, prompts, customer records, credentials or service secrets solely to comply with this License. Replace secrets with documented placeholders and provide functional configuration instructions. If the covered portions cannot be separated or exercised as required, You must resolve that before relying on this exception.
+
+## 7. Output and third-party rights
+
+Using Covered Software to produce an output does not itself place that output under this License. If the output contains Covered Material, this License applies to that material subject to Section 6. This License grants no rights in third-party models, firmware, libraries or other materials that Contributors lack authority to license. You must obtain any other permissions needed for Your use and distribution.
+
+## 8. Breach and restoration
+
+Permissions under this License end automatically upon violation. For an eligible user, permissions from a Contributor are reinstated when the violation is fully remedied within 30 days after the first written notice of that violation from that Contributor, or before such notice. Repeated violations after prior reinstatement from the same Contributor require that Contributor's written reinstatement. No cure grants rights to an Excluded Party or restores patent rights terminated under Section 2.
+
+Termination does not affect compliant recipients' direct grants. Duties to provide notices, source and installation information for past distributions or operation survive termination. A former licensee may provide the required materials solely to meet those duties, subject to Section 3.
+
+## 9. Warranty, liability and versions
+
+To the fullest extent permitted by law, Contributors provide Covered Material as is, without warranties of any kind, including title, noninfringement, merchantability or fitness for a particular purpose. You assume the risks of use and deployment. To the fullest extent permitted by law, no Contributor is liable for losses or damages arising from the material or this License, including loss of data, interruption of service or damage to equipment. Any separate support or warranty You offer is Your responsibility.
+
+There is no automatic permission to substitute a later version or a different license. Separate permissions require authorization from the holders of the relevant rights. If a provision is unenforceable, the remaining provisions continue to the extent permitted by law.

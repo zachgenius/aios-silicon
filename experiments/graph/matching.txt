@@ -1,0 +1,119 @@
+kettle|It whistles when the water boils.
+candle|It gets shorter while lighting a room.
+anchor|It holds a ship in place.
+fork|It has several teeth and lifts food.
+
+train|It follows rails from station to station.
+bus|Passengers board it at stops along a road.
+plane|It takes off from a runway.
+boat|It carries passengers across a lake.
+
+ice|Water becomes this in a freezer.
+steam|This rises from a boiling pot.
+rain|Liquid drops fall from clouds.
+snow|White flakes fall from clouds.
+
+brush|A painter dips it in paint.
+pen|It leaves a trail of ink.
+pencil|Its mark can be erased.
+chalk|It leaves white dust on a blackboard.
+
+lion|The male has a mane and roars.
+bear|It sleeps through winter in a den.
+wolf|It hunts in packs and howls.
+tiger|It has orange fur with black stripes.
+
+doctor|A patient visits this person for a diagnosis.
+nurse|This person provides bedside care on a ward.
+judge|This person rules on a case in court.
+teacher|This person assigns homework in a classroom.
+
+bread|It is baked as a loaf.
+butter|It is made by churning cream.
+cheese|It is made by pressing milk curds.
+milk|A cow produces this liquid.
+
+clock|Its hands indicate the time.
+calendar|Its pages show the days of each month.
+map|It shows where roads lead.
+compass|Its needle points north.
+
+hammer|It drives nails into wood.
+saw|Its teeth cut boards.
+drill|It spins a bit to make a hole.
+knife|It slices vegetables on a board.
+
+eye|This organ detects light.
+ear|This organ detects sound.
+nose|It detects the scent of flowers.
+tongue|It detects sweetness.
+
+river|It flows in a channel toward the sea.
+lake|It is a large inland body of still water.
+island|It is land surrounded by water.
+bridge|It carries a road over a gap.
+
+key|It turns inside a lock.
+door|It swings open to admit visitors.
+window|It lets daylight through a wall.
+roof|It keeps rain off the top of a house.
+
+spring|Trees grow new leaves in this season.
+summer|It is the hottest season.
+winter|It is the coldest season.
+autumn|Leaves turn red and fall in this season.
+
+gold|This precious yellow metal is used in rings.
+silver|This shiny metal gives its name to second place.
+iron|This magnetic metal rusts easily.
+copper|This reddish metal is used in electrical wiring.
+
+root|It absorbs water from soil.
+flower|It attracts bees with colorful petals.
+leaf|It is the flat green part of a tree.
+seed|A new plant sprouts from it.
+
+guitar|It usually has six strings and is strummed.
+piano|It has black and white keys and internal hammers.
+drum|It is struck with sticks to keep a beat.
+violin|It has four strings and rests under the chin.
+
+moon|It orbits Earth and has phases.
+sun|It is the star closest to Earth.
+planet|Earth is an example of this kind of body.
+star|It produces light by nuclear fusion and can be seen at night.
+
+plate|A flat dish for a meal.
+bowl|A deep dish for soup.
+cup|A small drinking vessel with a handle.
+spoon|A utensil for lifting soup.
+
+library|Books can be borrowed here.
+museum|Historical objects are exhibited here.
+school|Children attend lessons here.
+hospital|Patients stay here after surgery.
+
+engine|It burns fuel to power the car.
+wheel|It rotates in contact with the road.
+seat|A passenger sits on it.
+mirror|The driver sees a reflection in it.
+
+green|The color made by mixing blue and yellow paint.
+orange|The color made by mixing red and yellow paint.
+purple|The color made by mixing red and blue paint.
+pink|The color made by mixing red and white paint.
+
+author|This person writes a book.
+editor|This person revises a manuscript for publication.
+reader|This person enjoys the finished book.
+artist|This person paints the cover illustration.
+
+sugar|It sweetens coffee.
+salt|It gives seawater its characteristic taste.
+pepper|It comes from grinding spicy black berries.
+oil|This cooking liquid floats on water.
+
+paper|It is a thin sheet made from wood pulp.
+glass|It is made by melting sand and is transparent.
+rubber|It is elastic and used in tires.
+wood|It is the solid material in a tree trunk.

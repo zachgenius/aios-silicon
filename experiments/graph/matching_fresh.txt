@@ -1,0 +1,79 @@
+elephant|A huge animal with a long trunk.
+horse|People ride this animal using a saddle.
+rabbit|A small animal with long ears that hops.
+mouse|A tiny rodent that squeaks.
+
+car|This vehicle is parked in a garage and driven on roads.
+bike|Riders push the pedals to move on two wheels.
+truck|A vehicle that hauls heavy cargo on roads.
+ship|It transports cargo across oceans.
+
+hat|It covers the top of the head.
+shoe|It protects a foot while walking.
+shirt|It covers the upper body and has sleeves.
+belt|It holds trousers around the waist.
+
+banana|A curved yellow fruit that you peel.
+apple|A round fruit used to make cider.
+grape|This small fruit grows in bunches on vines.
+lemon|A sour yellow citrus fruit.
+
+chair|Furniture with a back for one seated person.
+table|Meals are served on its flat surface.
+bed|People sleep on it at night.
+desk|Furniture used for writing or office work.
+
+camera|It captures still photographs.
+phone|It lets you call someone far away.
+radio|It receives audio broadcasts over the air.
+television|It shows broadcast pictures and sound on a screen.
+
+mountain|A tall rocky landform with a peak.
+desert|A very dry region with little rainfall.
+forest|An area covered by many trees.
+beach|A sandy shore beside the ocean.
+
+pilot|A person who flies a passenger aircraft.
+chef|A professional who prepares meals in a restaurant.
+farmer|A person who grows crops in fields.
+driver|A person who steers a vehicle on a road.
+
+heart|It pumps blood through the body.
+brain|It controls thought and memory.
+lung|It takes in oxygen when breathing.
+bone|It is a hard part of the skeleton.
+
+square|A shape with four equal sides and four right angles.
+circle|A round shape with no corners.
+triangle|A shape with three sides.
+rectangle|A shape with four right angles and two long sides and two short sides.
+
+football|A game with touchdowns and field goals.
+baseball|A game with innings and home runs.
+basketball|A game where players shoot through a hoop.
+tennis|Players hit a ball over a net with rackets.
+
+password|A secret string used to sign in.
+screen|The display that shows text and images.
+keyboard|A device with keys for typing letters.
+printer|A machine that puts digital documents on paper.
+
+thunder|The loud sound heard during a storm.
+lightning|A sudden flash of electricity in the sky.
+wind|Air moving past you.
+fog|A cloud near the ground that limits visibility.
+
+tea|A hot drink made by steeping leaves.
+coffee|A hot drink made from roasted beans.
+juice|Liquid squeezed from fresh fruit.
+water|The clear liquid that fills rivers.
+
+king|A male ruler who wears a crown.
+queen|A female monarch who reigns in her own right.
+prince|A royal son who may inherit the throne.
+princess|A royal daughter who may inherit the throne.
+
+bank|Customers deposit their money here.
+hotel|Travelers pay to stay in rooms here.
+airport|Passengers board flights here.
+market|Vendors sell goods at stalls here.

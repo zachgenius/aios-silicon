@@ -1,0 +1,104 @@
+[arithmetic]
+I bought seven tickets at $14 apiece and handed over two fifty-dollar bills. My change was
+A recipe uses 180 g of oats for six servings. For ten servings we need
+There are 42 passengers on the bus. Nine get off and four board. How many are on board now?
+If it takes 45 minutes to walk three kilometers, how long will a five-kilometer walk take at the same pace?
+The price dropped from 85 euros to 68 euros. What percentage did I save?
+We filled a tank to two fifths of its 250 liter capacity. The number of liters still needed is
+A 96-page notebook contains 19 pages of sketches and 37 of notes. The remaining blank pages total
+How many fence posts do I need for a straight 60 meter fence if I place one every five meters including both ends?
+My watch gains two minutes every three hours. After a full day it will be
+Calculate the area of a right triangle whose perpendicular sides measure 9 and 16.
+Last week the orchard yielded 157 apples. This week it produced 34 fewer. Over both weeks we picked
+I have a dozen boxes with eight screws in each. If five screws are missing, I have
+[reasoning]
+Two sisters share a birthday but were born in different years. Could both be teenagers today? Explain.
+Every object in this drawer is brass. No brass object floats in this experiment. What follows about the objects in the drawer?
+A ferry leaves every 25 minutes from 7:10. If I reach the pier at 8:02, the next departure is
+Nia finished ahead of Mo but behind Sal. List the runners from first to last.
+A red marble is heavier than a blue one. The blue one weighs twice as much as a green one. Which is lightest?
+One of three switches controls a light in the attic. How can I identify the switch with only one trip upstairs?
+The sign says the museum closes on the day before its weekly maintenance on Thursday. Which day is it closed?
+A bag contains only black and white socks. Without looking, how many must I take to guarantee a matching pair?
+The meeting is after lunch but before the library opens at 2 pm. Could it start at 3 pm?
+An empty jar weighs 200 grams. Half full it weighs 550 grams. How much does it weigh when full?
+Three friends each shake hands with each other once. Count the handshakes and explain.
+When a train travels east at dawn, which side of the train is most likely to be facing north?
+[science]
+Why does a metal spoon feel colder than a wooden one in the same room?
+The green tint of many leaves is due primarily to
+How does a lunar eclipse differ from a solar eclipse?
+Describe what happens to water pressure as a diver descends.
+A prism separates sunlight into different colors because
+What role do fungi play in a forest after a tree falls?
+Explain to a child why a balloon sticks to a sweater after rubbing it.
+Which layer of the atmosphere contains most of the weather we experience?
+In an electrical circuit, the purpose of a fuse is
+What makes a compass needle point toward magnetic north?
+Why does the Moon always show roughly the same face to Earth?
+The tiny openings on the underside of a leaf help it
+[prose]
+A folded photograph slipped from the back of the old atlas. On the reverse, in fading pencil, someone had written
+Whenever it rained in the valley, the baker set an extra loaf by the door. One morning
+At the end of the pier stood a brass telescope that cost a single coin to use. I looked through it and
+My grandmother never threw away a button. She sorted them into little jars according to
+At midnight the lift stopped at a floor that was missing from the diagram.
+Tariq found a fresh set of tracks in the courtyard despite the gate having been locked all night.
+The old cinema reopened for just one evening, and every seat in the front row
+The violinist lowered her bow when she noticed a small bird perched on
+It was the first snow of the season and the postman had brought a parcel addressed to
+After twenty years at sea, my uncle returned carrying only a map and
+Every morning the station cat waited by platform six, even after
+A long queue had formed outside the repair shop. Nobody seemed to know what
+[code]
+Write a Python function that counts vowels without distinguishing upper and lower case.
+In SQL, select the three most recent orders for each customer using a window function.
+What does git commit --amend do to the previous commit?
+Implement a Rust function to return the larger of two signed integers.
+How can I remove duplicate lines in a text file while keeping their original order?
+Complete this Python expression for the squares of even integers below 20: [x*x for x in
+Why would a compiler inline a small function called inside a loop?
+A JavaScript promise can be in one of three states. They are
+Write a shell command to count the files directly inside the current directory.
+Explain the difference between a queue and a stack with a tiny example.
+In CSS, how do I center the children of a flex container horizontally?
+A binary search on a sorted array repeatedly compares the target with
+[writing]
+Draft a short invitation to a neighborhood seed exchange on Saturday.
+Please rewrite this politely. You sent the wrong size and I want a replacement.
+Give me a subject line for a message announcing a change of office hours.
+How would you thank a colleague for patiently reviewing a proposal?
+Summarize this in a sentence. Heavy winds uprooted two trees. The road is blocked. Buses are using Hill Street.
+Write a two-sentence description of a quiet cafe overlooking a canal.
+Help me tell a customer that their bicycle is ready for collection.
+Suggest three titles for an essay about learning a craft as an adult.
+Turn this into an active sentence. The last slice was eaten by the dog.
+Write a notice reminding residents to separate paper from glass.
+How should I end a cover letter for a position at a community theater?
+Write the first line of a postcard from a rainy mountain village.
+[practical]
+How can I keep basil fresh for a few days after buying it?
+What should I pack for a weekend of sketching outdoors?
+I need to store a long cable without tangling it. What technique works well?
+My wool scarf has started to pill. How can I improve its appearance?
+How do I tell when a pear is ripe without cutting it open?
+Suggest a way to organize a tiny kitchen that has no drawers.
+What are the advantages of taking handwritten notes during a lecture?
+I keep losing my keys at home. Give me one simple habit to try.
+Why is it useful to label both ends of a cable?
+I have an hour between trains. How can I plan a short walk without missing my connection?
+What should a volunteer record when cataloging old photographs?
+How can a choir practice a difficult section without singing the entire song?
+[multilingual]
+请用一句话解释为什么海水是咸的。
+把这句话翻译成英文：我把钥匙忘在办公室了。
+给一个初学者解释递归的基本思想。
+明天的读书会改到下午三点，请写一条简短通知。
+Pourquoi la neige semble-t-elle blanche ?
+Réécris cette phrase au passé composé : nous allons au marché.
+Comment décrire une rue animée en quelques mots ?
+Traduce al inglés la frase siguiente: el tren sale a las nueve.
+¿Cuál es la diferencia entre un lago y un río?
+Erkläre in einem Satz, warum Papier recycelt wird.
+図書館で本を借りるにはどうすればいいですか。
+Come si prepara una semplice insalata di pomodori?

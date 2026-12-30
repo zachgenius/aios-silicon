@@ -1,0 +1,44 @@
+probe01	raw	The moon orbits
+probe02	raw	One plus six equals
+probe03	raw	Please close the
+probe04	raw	Roses are red,
+probe05	raw	Un café avec
+probe06	raw	import numpy as
+probe07	raw	The largest planet is
+probe08	raw	North, east, south,
+rank01	raw	Five times four is
+rank02	raw	The chemical symbol for gold is
+rank03	raw	Fish breathe through
+rank04	raw	She put the key in the
+rank05	raw	Ich bin ein
+rank06	raw	if x is None:
+rank07	raw	The smallest even number is
+rank08	chat	Give one synonym for fast.
+add1	raw	4 + 3 =
+add2	raw	8 + 6 =
+add3	raw	17 + 26 =
+sub1	raw	8 - 5 =
+sub2	raw	14 - 9 =
+sub3	raw	51 - 24 =
+mul1	raw	3 * 4 =
+mul2	raw	7 * 8 =
+mul3	raw	15 * 5 =
+div1	raw	9 / 3 =
+div2	raw	32 / 4 =
+div3	raw	56 / 7 =
+logic1	raw	Red, blue, red, blue, red,
+logic2	raw	If today is Friday, tomorrow is
+logic3	raw	No squares are circles. This shape is a square, so
+logic4	raw	First, second, third,
+code1	raw	def cube(n):\n    return
+code2	raw	SELECT name FROM users WHERE
+code3	raw	const double = x =>
+code4	raw	<html><body>Hello</body></
+lang1	raw	Les abeilles produisent du
+lang2	raw	Las plantas necesitan agua y
+lang3	raw	春夏秋冬，一年有
+lang4	raw	東京は日本の
+chat1	chat	Write just the word violet.
+chat2	chat	Name a musical instrument.
+chat3	chat	What is the opposite of noisy?
+chat4	chat	Translate bread into Spanish.

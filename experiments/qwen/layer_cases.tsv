@@ -1,0 +1,32 @@
+cal01	raw	Rain tapped against the kitchen window.
+cal02	raw	An electron carries a negative charge.
+cal03	raw	When the alarm rings, open the door.
+cal04	raw	The return address is printed below.
+cal05	raw	A flock of birds crossed the river.
+cal06	raw	Music can change how we feel.
+cal07	raw	This document explains the proposed changes.
+cal08	raw	Between winter and summer comes spring.
+add1	raw	3 + 5 =
+add2	raw	9 + 7 =
+add3	raw	23 + 14 =
+sub1	raw	9 - 6 =
+sub2	raw	16 - 8 =
+sub3	raw	42 - 15 =
+mul1	raw	2 * 4 =
+mul2	raw	6 * 7 =
+mul3	raw	12 * 3 =
+div1	raw	8 / 2 =
+div2	raw	21 / 3 =
+div3	raw	48 / 4 =
+logic1	raw	All robins are birds. A robin is a
+logic2	raw	If A is taller than B and B is taller than C, then
+logic3	raw	Monday, Tuesday, Wednesday,
+code1	raw	def square(x):\n    return
+code2	raw	for i in range(3):\n    print(
+code3	raw	{"name": "Ada", "age":
+lang1	raw	Bonjour, comment allez
+lang2	raw	El cielo es de color
+lang3	raw	一年有十二个月，一周有
+chat1	chat	Name one mammal.
+chat2	chat	Reply with the word green.
+chat3	chat	Translate dog into German.

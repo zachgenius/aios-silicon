@@ -1,0 +1,119 @@
+candle|melting wax
+anchor|holding ships
+kettle|boiling water
+fork|eating with prongs
+
+bus|boarding at road stops
+plane|flying above clouds
+train|travel on rails
+boat|crossing water
+
+ice|frozen water
+snow|white falling flakes
+steam|hot water vapor
+rain|falling liquid drops
+
+chalk|blackboard writing
+pen|writing with ink
+brush|painting a wall
+pencil|writing with graphite
+
+wolf|howling in packs
+tiger|striped orange fur
+lion|a roaring mane
+bear|winter hibernation
+
+judge|court rulings
+doctor|medical diagnosis
+teacher|classroom lessons
+nurse|bedside care
+
+bread|a baked loaf
+cheese|pressed curds
+milk|liquid from cows
+butter|churned cream
+
+calendar|dates and months
+map|roads and cities
+clock|hours and minutes
+compass|finding north
+
+comet|an icy object with a tail
+sky|clouds overhead
+earth|our home world
+space|the vacuum beyond our atmosphere
+
+cat|purring and whiskers
+dog|barking and fetching
+fish|gills and fins
+bird|feathers and wings
+
+email|a message in an inbox
+video|moving pictures
+audio|recorded sound
+photo|a still image
+
+wall|dividing rooms
+floor|the surface underfoot
+stairs|steps between levels
+ceiling|the surface above your head
+
+red|the color of blood
+blue|the color of clear skies
+yellow|the color of ripe lemons
+black|the color of coal
+
+tram|street rail tracks
+rocket|launching into orbit
+taxi|a paid ride across town
+submarine|travel beneath the waves
+
+fridge|keeping food cold
+pan|frying eggs
+oven|baking cakes
+stove|burners for cooking
+
+news|reports of current events
+music|melodies and rhythm
+poetry|rhyming verse
+fiction|invented stories
+
+finger|wearing a ring
+knee|bending the leg
+elbow|bending the arm
+neck|supporting the head
+
+tree|a trunk with branches
+grass|a green lawn
+rose|a flower with thorns
+mushroom|a fungus with a cap
+
+silk|fabric from cocoons
+cotton|white fibers from plants
+leather|material from animal hides
+wool|fleece from sheep
+
+dentist|treating teeth
+lawyer|representing clients in court
+engineer|designing machines
+writer|creating novels
+
+child|a young person
+mother|a female parent
+father|a male parent
+brother|a male sibling
+
+rice|small white grains
+honey|sweet liquid from bees
+egg|a shell with a yolk
+meat|animal flesh
+
+galaxy|a system of stars
+satellite|a device orbiting Earth
+cloud|a mass of water droplets
+rainbow|an arc of colors
+
+diary|an account of daily events
+novel|a long fictional story
+newspaper|printed daily headlines
+dictionary|a book of word meanings

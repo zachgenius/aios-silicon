@@ -1,0 +1,16 @@
+bell	ring signal sound visitor	alert people by ringing something	call visitors with a sharp sound over the fan
+clock	time hour tell wall	see how late it is	tell the time on a wall next to a lamp
+fan	cool air breeze room	get a breeze on a hot day	cool the room beside the clock
+lamp	light read dark desk	illuminate a page after sunset	light a desk so I can read about a bell
+boat	water river sail cross	get across a lake	cross deep water near a bus stop
+bus	road town stops passengers	travel between city stops	collect passengers on a road by a train station
+plane	fly sky ocean air	reach another continent by air	fly over a river full of boats
+train	rail tracks station ride	travel along railway tracks	ride the rails to see a plane
+coat	warm body winter jacket	cover my torso in the cold	keep my body warm while carrying a hat
+glove	hand fingers protect warm	keep my fingers from freezing	protect my hand while tying a scarf
+hat	head sun shade wear	shield my scalp from sunlight	shade my head while wearing a coat
+scarf	neck wrap warm wool	wrap something around my throat	keep my neck warm in the same wool as a glove
+cup	drink tea coffee hold	sip some hot coffee	drink tea beside a pan
+pan	fry egg cook flat	fry an omelette	fry an egg to serve on a plate
+plate	serve dinner food flat	serve a portion of dinner	serve food from a pot
+pot	boil water soup deep	boil a large batch of soup	boil water for a cup of tea

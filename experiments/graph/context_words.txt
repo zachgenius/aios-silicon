@@ -1,0 +1,79 @@
+comet|a visitor trailing ice and dust
+sky|the blue expanse overhead
+earth|our planet
+space|vacuum between stars
+
+cat|a kitten grown up
+dog|a pet that barks
+fish|a swimmer with scales
+bird|a creature with feathers
+
+email|electronic mail
+video|a recording of motion
+audio|a recording of sound
+photo|a single snapshot
+
+wall|a vertical partition
+floor|what you stand on
+stairs|a flight of steps
+ceiling|the top of a room
+
+red|the shade of a stop sign
+blue|the shade of the ocean
+yellow|the color of gold
+black|the color of ink
+
+tram|public transport on street tracks
+rocket|a vehicle for space travel
+taxi|a cab with a meter
+submarine|a vessel that dives
+
+fridge|a cold place for milk
+pan|a skillet
+oven|a heated chamber for baking
+stove|a cooking surface with burners
+
+news|recent headlines
+music|a tune with notes
+poetry|a collection of poems
+fiction|stories from imagination
+
+finger|a digit on your hand
+knee|the joint above your shin
+elbow|the joint above your forearm
+neck|the part below your head
+
+tree|a tall plant with bark
+grass|the lawn you mow
+rose|a fragrant bloom with thorns
+mushroom|a fungus eaten on pizza
+
+silk|a smooth fabric made by worms
+cotton|a fluffy crop
+leather|tanned hide
+wool|yarn from sheep
+
+dentist|a specialist in oral health
+lawyer|a legal advocate
+engineer|a designer of bridges
+writer|an author of books
+
+child|a young kid
+mother|a woman with children
+father|a man with children
+brother|a boy with the same parents
+
+rice|a grain used in sushi
+honey|a sweet product of a hive
+egg|a hen lays this
+meat|beef or pork
+
+galaxy|the Milky Way
+satellite|an object in orbit
+cloud|a fluffy mass in the sky
+rainbow|colors after a shower
+
+diary|a personal journal
+novel|a book of fiction
+newspaper|a paper with headlines
+dictionary|definitions in alphabetical order

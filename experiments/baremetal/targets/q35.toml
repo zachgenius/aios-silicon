@@ -1,0 +1,4 @@
+architecture = "x86_64"
+platform = "uefi"
+features = ["sse2"]
+memory_mib = 3072

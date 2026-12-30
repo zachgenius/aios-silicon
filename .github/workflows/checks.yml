@@ -1,0 +1,72 @@
+name: Check snapshot
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check public source and documentation
+        run: python3 -BS scripts/test_public_tree.py
+      - name: Install compiler, emulation and test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang libdigest-sha-perl python3-numpy gnu-efi fdisk mtools ovmf qemu-system-x86
+      - name: Reproduce the source package
+        run: |
+          python3 -B scripts/release.py build/dist-1
+          python3 -B scripts/release.py build/dist-2
+          diff -r build/dist-1 build/dist-2
+      - name: Check compiler rewrites, CPU profiles and request isolation
+        run: /usr/bin/python3 -B -m unittest discover -s experiments/baremetal -p 'test_*.py'
+      - name: Recompile a typed graph from original tensor shards
+        run: |
+          /usr/bin/python3 -B scripts/test_decoder_graph.py
+          /usr/bin/python3 -B scripts/test_scale.py
+          if grep -qw avx512f /proc/cpuinfo; then
+            /usr/bin/python3 -BS scripts/check_rows.py
+          fi
+      - name: Capture from static source without model frameworks
+        run: |
+          /usr/bin/python3 -B scripts/test_source_capture.py
+          /usr/bin/python3 -B scripts/test_operator_contracts.py
+          /usr/bin/python3 -B scripts/check_sequence.py build/sequence --target linux
+      - name: Link the portable CLI fixture and boot its VM image
+        run: /usr/bin/python3 -B scripts/test_cli.py --qemu
+      - name: Check private guest mappings, negative CPU and EOS
+        run: |
+          cc -std=c11 -O2 -Wall -Wextra -Werror experiments/baremetal/test_map.c -o build/test-map
+          build/test-map
+          /usr/bin/python3 -B scripts/test_handoff.py --qemu
+      - name: Check multicore session, cancellation and read-only storage failures
+        run: /usr/bin/python3 -B scripts/test_session_vm.py
+      - name: Verify a single-drive machine and compare reviewed controls
+        run: |
+          /usr/bin/python3 -B scripts/test_guest_fixture.py
+          /usr/bin/python3 -B scripts/test_machine.py
+          /usr/bin/python3 -B scripts/test_search.py
+      - name: Exercise the compiled runtime without a checkpoint
+        run: /usr/bin/python3 -B scripts/runtime_rebuild.py --qemu
+      - name: Boot the UEFI probe on an emulated CPU
+        run: |
+          mkdir -p build
+          QEMU_TEST=1 experiments/baremetal/image.sh --probe build/probe
+          python3 -B experiments/baremetal/boot_test.py build/probe --probe --cpu qemu64
+          python3 -S aios preflight build/probe/qemu64.uart
+      - name: Pack the pinned checkpoint and compare its CPU output to the fixture
+        run: |
+          scripts/demo.sh
+          experiments/tiny/run.sh
+          build/tiny/tiny > build/reference.txt
+          build/tiny/demo --packed > build/packed.txt
+          diff -u build/reference.txt build/packed.txt
